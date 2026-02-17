@@ -1,16 +1,23 @@
 import { products } from '@/store/product.store';
-import { Redirect, useLocalSearchParams } from 'expo-router';
-import React from 'react';
+import { Redirect, useLocalSearchParams, useNavigation } from 'expo-router';
+import React, { useEffect } from 'react';
 import { Text, View } from 'react-native';
 
 const ProductScreen = () => {
-
   const { id } = useLocalSearchParams();
+  const navigation = useNavigation()
 
   const product = products.find(p => p.id === id)
 
+  useEffect(() => {
+    navigation.setOptions({
+      title: product?.title ?? "Producto"
+    })
+  }, [product, navigation])
+
+
   if (!product) {
-    return <Redirect href={"/tabs/(stack)/home"} />
+    return <Redirect href={"/home"} />
   }
 
   return (
