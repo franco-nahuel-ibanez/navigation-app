@@ -9,14 +9,14 @@ const Home = () => {
       <View className="mx-2.5">
         <Text className="text-4xl font-work-black text-primary">Home</Text>
         <CustomButton
-          onPress={() => router.push("/products")}
+          onPress={() => router.push("/tabs/(stack)/products")}
           className="mb-2"
         >
           Productos
         </CustomButton>
 
         <CustomButton
-          onPress={() => router.push("/profile")}
+          onPress={() => router.push("/tabs/(stack)/profile")}
           color="secondary"
           className="mb-2"
         >
@@ -25,7 +25,7 @@ const Home = () => {
 
 
         <CustomButton
-          onPress={() => router.push("/settings")}
+          onPress={() => router.push("/tabs/(stack)/settings")}
           className="mb-2"
           color="tertiary"
         >
@@ -33,7 +33,7 @@ const Home = () => {
         </CustomButton>
 
         <CustomButton
-          onPress={() => router.push("/products")}
+          onPress={() => router.push("/tabs/(stack)/products")}
           className="mb-2"
           variant="text-ondly"
         >

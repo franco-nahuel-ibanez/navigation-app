@@ -4,7 +4,22 @@ import React from 'react'
 
 const TabsLayout = () => {
   return (
-    <Tabs screenOptions={{ tabBarActiveTintColor: 'purple' }}>
+    <Tabs screenOptions={{
+      tabBarActiveTintColor: 'indigo',
+      headerShown: false,
+      //tabBarStyle: {
+      //  backgroundColor: "black"
+      //}
+    }}>
+
+      <Tabs.Screen
+        name="(stack)"
+        options={{
+          title: 'Stack',
+          tabBarIcon: ({ color }) => <Ionicons size={28} name="person-outline" color={color} />,
+        }}
+      />
+
       <Tabs.Screen
         name="home/index"
         options={{
@@ -12,6 +27,7 @@ const TabsLayout = () => {
           tabBarIcon: ({ color }) => <Ionicons size={28} name="home-outline" color={color} />,
         }}
       />
+
       <Tabs.Screen
         name="favorites/index"
         options={{
@@ -19,6 +35,7 @@ const TabsLayout = () => {
           tabBarIcon: ({ color }) => <Ionicons size={28} name="heart-outline" color={color} />,
         }}
       />
+
     </Tabs>
   )
 }
